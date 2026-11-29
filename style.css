@@ -27,7 +27,6 @@ table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14p
 th, td { border: 1px solid #ddd; padding: 6px; text-align: right; vertical-align: top; }
 .wrap { max-width: 1000px; margin: auto; padding: 16px; overflow-x: auto; }
 
-/* ===== إضافات: الحساب، من نحن، تواصل، صور المنتجات ===== */
 header nav { display: flex; gap: 14px; }
 header nav a { color: #fff; text-decoration: none; font-size: 15px; }
 header .actions { display: flex; gap: 8px; flex-wrap: wrap; }
