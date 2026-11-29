@@ -1,4 +1,3 @@
-// لوحة صاحب المتجر: عرض الطلبات وتصديرها CSV.
 const $ = (id) => document.getElementById(id);
 let orders = [];
 let token = null;
@@ -20,10 +19,8 @@ function render() {
       <td><button onclick="showLabel('${o.id}')">بوليصة</button></td>
     </tr>`).join("");
 }
-// نمنع أي HTML جاي من بيانات الزبون
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
-// توكن صالح دايمًا (بيتجدد لوحده). لو الشهر خلص بيطلب دخول تاني.
 async function tk() {
   token = await getToken();
   if (!token) { alert("انتهت الجلسة، سجّل دخول تاني."); location.reload(); throw new Error("no session"); }
@@ -32,7 +29,6 @@ async function tk() {
 async function changeStatus(id, status) { await setStatus(await tk(), id, status); const o = orders.find((x) => x.id === id); if (o) o.status = status; loadProductsTab(true); }
 
 async function show() {
-  // الصفحة دي لصاحب المتجر بس (السيرفر بيتأكد، والداتا نفسها محمية بصلاحيات Supabase)
   if (HAS_DB && !(await isOwner(token))) {
     $("login-err").innerHTML = '<div class="err">الحساب ده مش صاحب المتجر.</div>';
     token = null; $("login").classList.remove("hidden"); return;
@@ -45,7 +41,6 @@ async function show() {
   loadProductsTab(true);
 }
 
-// تصدير CSV (BOM عشان إكسل يقرا العربي صح)
 $("csv").onclick = () => {
   const head = ["التاريخ", "الاسم", "الموبايل", "المدينة", "العنوان", "ملاحظات", "المنتجات", "الكوبون", "الخصم", "الإجمالي (الدفع عند الاستلام)", "الحالة"];
   const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -61,16 +56,13 @@ $("login").onsubmit = async (e) => {
   catch (err) { $("login-err").innerHTML = `<div class="err">${err.message}</div>`; }
 };
 
-// الدخول بيفضل محفوظ شهر: لو فيه جلسة صالحة بندخل على طول
 $("logout-admin").onclick = () => { signOut(); location.reload(); };
 (async () => {
-  if (!HAS_DB) return show(); // وضع تجريبي بدون دخول
+  if (!HAS_DB) return show(); 
   token = await getToken();
   if (token) show(); else $("login").classList.remove("hidden");
 })();
 
-// ===== تصدير Excel (مكتبة ExcelJS من CDN، كله في المتصفح) =====
-// تحميل المكتبات وقت الاستخدام، ولو CDN مش شغال بنجرب التاني
 const LIBS = {
   ExcelJS: ["https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js", "https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js", "https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js"],
   html2canvas: ["https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js", "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"],
@@ -88,7 +80,6 @@ async function needLib(name) {
   throw new Error("مش قادر يحمّل مكتبة " + name + ". اتأكد من النت وجرب تاني، أو استخدم تصدير CSV.");
 }
 function say(t) { $("msg").textContent = t || ""; }
-// تنزيل ملف: بنحط الرابط في الصفحة الأول عشان موبايل كروم يقبله
 function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -135,7 +126,6 @@ $("xlsx").onclick = async () => {
  } catch (e) { say(e.message); alert(e.message); }
 };
 
-// ===== بوليصة شحن لكل طلب: طباعة أو حفظ كصورة =====
 let labelOrder = null;
 function showLabel(id) {
   const o = orders.find((x) => x.id === id);
@@ -245,7 +235,6 @@ $("p-file").onchange = (e) => {
 };
 $("p-form").elements.image.oninput = (e) => { $("p-prev").src = e.target.value; $("p-prev").style.display = e.target.value ? "" : "none"; };
 
-// نصغّر الصورة قبل الرفع (أقصى 900px) عشان تفضل خفيفة
 function shrinkImage(file) {
   return new Promise((ok, no) => {
     const img = new Image();
