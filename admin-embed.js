@@ -1,4 +1,3 @@
-// لوحة التحكم جوه نفس التطبيق: زرار بيظهر لصاحب المتجر بس (السيرفر بيتأكد من is_owner والداتا محمية بصلاحيات Supabase).
 (function () {
   let ownerFor = null, isOwnerNow = false, opened = false;
 
@@ -31,7 +30,7 @@
     if (location.hash === "#admin") history.replaceState(null, "", location.pathname + location.search);
     opened = false;
   };
-  function reset() { // خروج: نقفل اللوحة ونفضّي الإطار
+  function reset() { 
     const f = $("admin-frame"); if (f) f.removeAttribute("src");
     window.closeAdmin();
   }
@@ -53,6 +52,6 @@
   window.refreshAccount = async function () { const r = await orig.apply(this, arguments); checkOwner(); return r; };
   ensureUI();
   checkOwner();
-  // لو حد فتح #admin وهو مش مسجل دخول: نفتح شاشة الدخول العادية
+ 
   if (location.hash === "#admin" && !getSession()) { try { showPanel("account"); } catch (e) {} }
 })();
