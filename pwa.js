@@ -1,6 +1,4 @@
-// PWA: تسجيل الـ Service Worker + زرار/بانر تثبيت التطبيق + لوجو ريڤو في الهيدر.
 (function () {
-  // لوجو في الهيدر والفوتر (من غير ما نغيّر اسم المتجر)
   ["store-name", "footer-name"].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el || el.querySelector("img")) return;
