@@ -1,12 +1,6 @@
--- شغّل الملف ده مرة واحدة في Supabase > SQL Editor (بعد schema.sql)
--- حسابات الزباين: كل زبون يشوف بياناته وطلباته هو بس، وصاحب المتجر بس يشوف الكل.
--- Customer accounts: each customer sees only their own data. Only the owner sees everything.
-
--- 1) مين هو صاحب المتجر؟ جدول صغير فيه إيميل الأدمن (التغيير في مكان واحد بس).
--- لتغيير الأدمن: شغّل  insert into owners values ('الإيميل-الجديد');  و  delete from owners where email = 'الإيميل-القديم';
 create table if not exists public.owners (email text primary key);
 alter table public.owners enable row level security;
-revoke all on public.owners from anon, authenticated;  -- من غير policies: محدش من الموقع يقدر يقراه
+revoke all on public.owners from anon, authenticated;   
 insert into public.owners values ('boulder5353@gmail.com') on conflict do nothing;
 
 create or replace function public.is_owner() returns boolean
@@ -17,7 +11,7 @@ $$;
 revoke all on function public.is_owner() from public, anon;
 grant execute on function public.is_owner() to authenticated;
 
--- 2) جدول بيانات الزبون (الاسم والموبايل والعنوان)
+
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text default '',
@@ -35,7 +29,7 @@ create policy "own profile insert" on public.profiles for insert to authenticate
 create policy "own profile update" on public.profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 grant select, insert, update on public.profiles to authenticated;
 
--- 3) ربط الطلب بالزبون (اختياري: الزائر من غير حساب لسه يقدر يطلب)
+
 alter table public.orders add column if not exists user_id uuid references auth.users(id) on delete set null;
 
 drop policy if exists "customers can insert" on public.orders;
