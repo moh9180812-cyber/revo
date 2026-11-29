@@ -1,19 +1,15 @@
-// منطق صفحة المتجر: المنتجات، البحث، السلة، الحساب، وإرسال الطلب.
 let cart = JSON.parse(localStorage.getItem("cart") || "{}"); // { productId: quantity }
 let activeCategory = "الكل";
 let searchText = "";
-let profile = null; // بيانات الزبون المسجّل (لو فيه)
+let profile = null; 
 
 const $ = (id) => document.getElementById(id);
 const money = (n) => `${n} ${CONFIG.CURRENCY}`;
-// نمنع أي HTML جاي من بيانات المستخدم
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// حالة المخزون: stock فاضي = من غير حد (المنتجات الاحتياطية)
 const inStock = (p) => p.stock == null || p.stock > 0;
 const lowStock = (p) => p.stock != null && p.stock > 0 && p.stock <= 5;
 const maxQty = (p) => (p.stock == null ? 99 : Math.min(99, p.stock));
-// المنتج من الداتابيز -> الشكل اللي الصفحة بتستخدمه
 const mapProduct = (r) => ({ id: r.id, name: r.name, category: r.category, price: Number(r.price), emoji: r.emoji || "🛍️", image: r.image || "",
   desc: r.description || "", oldPrice: Number(r.old_price) || 0, rating: Number(r.rating) || 0, reviews: r.reviews || 0, badge: r.badge || "", stock: r.stock });
 
@@ -23,7 +19,6 @@ $("footer-name").textContent = CONFIG.STORE_NAME;
 $("footer-name2").textContent = CONFIG.STORE_NAME;
 $("year").textContent = new Date().getFullYear();
 
-// ---- من نحن / تواصل / سوشيال (كله من config.js) ----
 function renderContact() {
   const c = CONFIG.CONTACT;
   const digits = (x) => String(x || "").replace(/[^0-9+]/g, "");
@@ -32,12 +27,10 @@ function renderContact() {
     const attrs = href ? ` href="${esc(href)}"${blank ? ' target="_blank" rel="noopener"' : ""}` : "";
     return `<${tag} class="crow"${attrs}><span class="cicon">${icon}</span><span class="ctext"><small>${title}</small><b>${esc(text)}</b></span></${tag}>`;
   };
-  // العمود الأول: طرق التواصل (واتساب زرار رئيسي + موبايل + إيميل)
   const reach = [];
   if (c.whatsapp) reach.push(`<a class="wa-btn" href="https://wa.me/${digits(c.whatsapp)}" target="_blank" rel="noopener">💬 ابعتلنا واتساب</a>`);
   if (c.phone) reach.push(row("📞", "اتصل بينا", c.phone, `tel:${digits(c.phone)}`));
   if (c.email) reach.push(row("✉️", "الإيميل", c.email, `mailto:${c.email}`));
-  // العمود التاني: العنوان + المواعيد + السوشيال
   const info = [];
   if (c.address) info.push(row("📍", "العنوان", c.address));
   if (c.hours) info.push(row("🕒", "مواعيد العمل", c.hours));
@@ -52,7 +45,6 @@ function renderContact() {
   $("contact").hidden = !reach.length && !info.length;
 }
 
-// ---- أدوات صغيرة للمنتجات ----
 const CAT_ICONS = { "ملابس": "👕", "مستحضرات تجميل": "💄" };
 const discountPct = (p) => (p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0);
 function stars(r) {
@@ -60,7 +52,6 @@ function stars(r) {
   return "★".repeat(full) + "☆".repeat(5 - full);
 }
 
-// كارت منتج واحد (بيتستخدم في العروض وفي الشبكة)
 function cardHTML(p) {
   const d = discountPct(p);
   const out = !inStock(p);
@@ -179,7 +170,6 @@ function changeQty(id, d) {
   if (d > 0 && p && cart[id] + d > maxQty(p)) { toast(`المتاح ${maxQty(p)} بس`); return; }
   cart[id] += d; if (cart[id] <= 0) delete cart[id]; saveCart();
 }
-// نشيل من السلة أي منتج اتمسح/اتقفل ونظبط الكميات على المخزون
 function cleanCart() {
   for (const id of Object.keys(cart)) {
     const p = PRODUCTS.find((x) => x.id == id);
@@ -194,10 +184,8 @@ function cartLines() {
     .map((p) => ({ id: p.id, name: p.name, price: p.price, qty: cart[p.id] }));
 }
 function cartSubtotal() { return cartLines().reduce((s, l) => s + l.price * l.qty, 0); }
-// الكوبون المطبّق: { code, discount } والإجمالي بعد الخصم
 let coupon = null;
 function cartTotal() { return Math.max(0, cartSubtotal() - (coupon ? coupon.discount : 0)); }
-// نتحقق من الكوبون من السيرفر (الخصم بيتحسب هناك)
 async function applyCoupon(code, silent) {
   code = (code || "").trim();
   if (!code) { coupon = null; renderCart(); return; }
@@ -236,7 +224,7 @@ function showPanel(name) {
   $("cart-panel").classList.toggle("hidden", name !== "cart");
   $("account-panel").classList.toggle("hidden", name !== "account");
   $("backdrop").classList.toggle("hidden", !name);
-  if (name === "account") refreshAccount(); // نحدّث حالة الطلبات كل ما يفتح حسابه
+  if (name === "account") refreshAccount(); 
 }
 function closeAll() { showPanel(null); }
 $("open-cart").onclick = () => showPanel("cart");
@@ -263,7 +251,6 @@ function switchTab(t) {
   setAccountMsg("");
 }
 
-// بيحدّث الشاشة حسب حالة الدخول ويملا بيانات الزبون في فورم الطلب
 async function refreshAccount() {
   const s = getSession();
   const token = s && (await getToken());
@@ -302,7 +289,6 @@ function prefillOrderForm() {
 
 const STATUS_AR = { new: "جديد", shipped: "اتشحن", delivered: "اتسلّم", canceled: "ملغي" };
 const STEPS = ["new", "shipped", "delivered"];
-// شريط تتبع الطلب: جديد > اتشحن > اتسلّم (أو ملغي)
 function statusHTML(st) {
   if (st === "canceled") return `<div class="track"><span class="st st-canceled">ملغي</span></div>`;
   const at = Math.max(0, STEPS.indexOf(st));
@@ -368,15 +354,14 @@ $("order-form").onsubmit = async (e) => {
     address: f.get("address"),
     notes: f.get("notes") || "",
     items: cartLines(),
-    total: cartTotal(), // السيرفر بيحسبه تاني من أسعار الداتابيز والكوبون
+    total: cartTotal(),  
     coupon_code: coupon ? coupon.code : null,
   };
   $("submit-btn").disabled = true;
   try {
     const token = s ? await getToken() : null;
-    if (token) order.user_id = getSession().user.id; // نربط الطلب بالحساب
+    if (token) order.user_id = getSession().user.id;
     await saveOrder(order, token);
-    // نحفظ العنوان في حساب الزبون عشان الطلب الجاي يتملا لوحده
     if (token) {
       try { await saveProfile(token, { id: order.user_id, full_name: order.customer_name, phone: order.phone, city: order.city, address: order.address }); } catch (_) {}
     }
@@ -392,7 +377,6 @@ $("order-form").onsubmit = async (e) => {
   $("submit-btn").disabled = false;
 };
 
-// المنتجات الحقيقية من Supabase (لو فشل بنستخدم products.js الاحتياطي)
 async function refreshProducts() {
   if (!HAS_DB) return;
   try { PRODUCTS = (await loadProducts()).map(mapProduct); } catch (e) { console.warn("products: using fallback", e); return; }
