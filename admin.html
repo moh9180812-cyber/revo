@@ -86,7 +86,7 @@
   <script src="db.js"></script>
   <script src="admin.js"></script>
   <script>
-    // جوه التطبيق الرئيسي: الرجوع للمتجر وتسجيل الخروج بيتعاملوا مع الصفحة الأم
+    
     $("back-shop").onclick = (e) => { e.preventDefault(); parent.closeAdmin && parent.closeAdmin(); };
     $("logout-admin").onclick = () => { signOut(); parent.location.hash = ""; parent.location.reload(); };
   </script>
