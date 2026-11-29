@@ -1,4 +1,3 @@
-/* تصميم المتجر (شكل المتاجر الكبيرة). الألوان في الأول: غيّرها من هنا. */
 :root { --brand: #7c3aed; --brand-dark: #5b21b6; --accent: #ff5a1f; --bg: #f4f4f6; --text: #222; --muted: #777; --star: #f5a623; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 130px; }
@@ -11,10 +10,8 @@ button.small { padding: 4px 10px; background: #e5e5ea; color: #333; }
 .center { text-align: center; }
 .muted { color: var(--muted); font-size: 13px; }
 
-/* الشريط العلوي */
 .topbar { background: #1f1235; color: #e9ddff; text-align: center; font-size: 13px; padding: 6px 10px; }
 
-/* الهيدر: لوجو + بحث + حساب + سلة */
 .site-header { background: var(--brand); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px #0003; }
 .header-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
 .logo { color: #fff; font-size: 24px; font-weight: 800; text-decoration: none; white-space: nowrap; }
@@ -26,7 +23,6 @@ button.small { padding: 4px 10px; background: #e5e5ea; color: #333; }
 .cart-btn { position: relative; }
 .badge { background: var(--accent); color: #fff; border-radius: 999px; font-size: 12px; min-width: 20px; height: 20px; line-height: 20px; text-align: center; padding: 0 5px; font-style: normal; font-weight: 700; }
 
-/* شريط الأقسام */
 .cats { background: #fff; display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px; justify-content: center; scrollbar-width: none; }
 .cats::-webkit-scrollbar { display: none; }
 .cat { flex: none; display: flex; align-items: center; gap: 6px; background: #f1ecff; color: var(--brand-dark); border-radius: 999px; padding: 7px 16px; font-size: 14px; }
@@ -34,7 +30,6 @@ button.small { padding: 4px 10px; background: #e5e5ea; color: #333; }
 
 main { max-width: 1200px; margin: auto; padding: 12px; }
 
-/* البانرات */
 .banners { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
 .banner { border-radius: 14px; color: #fff; text-decoration: none; padding: 20px; display: flex; justify-content: space-between; align-items: center; min-height: 170px; overflow: hidden; }
 .banner h2 { margin: 6px 0 12px; font-size: 24px; }
@@ -47,13 +42,11 @@ main { max-width: 1200px; margin: auto; padding: 12px; }
 .b2 h2, .b3 h2 { font-size: 18px; }
 .b2 .big, .b3 .big { font-size: 48px; }
 
-/* مميزات */
 .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
 .features div { background: #fff; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 22px; gap: 2px; }
 .features b { font-size: 14px; }
 .features small { color: var(--muted); font-size: 12px; }
 
-/* الأقسام */
 .block { background: #fff; border-radius: 14px; padding: 14px; margin-top: 12px; }
 .block-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
 .block-head h2 { margin: 0; font-size: 20px; }
@@ -63,7 +56,6 @@ select { padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; font-fam
 .hscroll .card { flex: none; width: 190px; scroll-snap-align: start; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 
-/* كارت المنتج */
 .card { background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: box-shadow .15s, transform .15s; }
 .card:hover { box-shadow: 0 6px 18px #0002; transform: translateY(-2px); }
 .card .pic { position: relative; aspect-ratio: 1 / 1; background: #f3f0ff; display: flex; align-items: center; justify-content: center; font-size: 64px; cursor: pointer; overflow: hidden; }
@@ -80,16 +72,13 @@ select { padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px; font-fam
 .add { width: 100%; background: var(--brand); padding: 9px; margin-top: 6px; }
 .add:hover { background: var(--brand-dark); }
 
-/* من نحن / تواصل / فوتر */
 .about { text-align: center; line-height: 1.9; }
 
-/* الشريط السفلي (موبايل) */
 .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; box-shadow: 0 -2px 10px #0002; z-index: 25; justify-content: space-around; padding: 4px 0; }
 .bottom-nav a, .bottom-nav button { background: none; color: #444; text-decoration: none; display: flex; flex-direction: column; align-items: center; font-size: 20px; padding: 4px 10px; position: relative; border-radius: 0; }
 .bottom-nav span { font-size: 11px; }
 .bottom-nav .badge { position: absolute; top: 0; right: 4px; }
 
-/* اللوحات الجانبية (السلة والحساب) + المودال */
 .backdrop { position: fixed; inset: 0; background: #0007; z-index: 30; }
 .side { position: fixed; inset: 0 auto 0 0; width: min(420px, 100%); background: #fff; box-shadow: 2px 0 14px #0005; padding: 16px; overflow-y: auto; z-index: 40; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid #eee; }
@@ -121,7 +110,6 @@ form input, form textarea { width: 100%; padding: 10px; border: 1px solid #ccc; 
 .detail .actions button { flex: 1; padding: 13px; font-weight: 700; }
 .detail .buy { background: var(--accent); }
 
-/* موبايل */
 @media (max-width: 760px) {
   html { scroll-padding-top: 150px; }
   .header-inner { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
@@ -149,7 +137,6 @@ form input, form textarea { width: 100%; padding: 10px; border: 1px solid #ccc; 
 .cart-line .ph { position: relative; }
 .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 18px; border-radius: 999px; z-index: 99; font-size: 14px; }
 
-/* ===== تواصل معنا: كارت واحد بعمودين ===== */
 .contact-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 14px; border: 1px solid #ece6fb; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px #5b21b614; overflow: hidden; }
 .ccol { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
 .ccol + .ccol { border-inline-start: 1px solid #f0ebfb; background: #fcfbff; }
@@ -178,7 +165,6 @@ a.crow:hover b { color: var(--brand); }
   .ccol + .ccol { border-inline-start: 0; border-top: 1px solid #f0ebfb; }
 }
 
-/* ===== الفوتر ===== */
 .site-footer { background: #1f1235; color: #d8cdf0; text-align: initial; padding: 28px 16px 10px; margin-top: 16px; font-size: 14px; }
 .footer-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 24px; }
 .footer-logo { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 8px; }
@@ -199,7 +185,6 @@ a.crow:hover b { color: var(--brand); }
   #install-bar { bottom: 70px; }
 }
 
-/* ===== مخزون / كوبون / تتبع الطلب ===== */
 .card.soldout .pic img { filter: grayscale(1); opacity: .45; }
 .card.soldout h3, .card.soldout .prices { opacity: .6; }
 .card .add:disabled, .add:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
@@ -214,7 +199,6 @@ a.crow:hover b { color: var(--brand); }
 .track .step.now { background: #7c3aed; color: #fff; font-weight: 700; }
 .track .st-canceled { background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
 
-/* PWA: لوجو الهيدر وبانر التثبيت */
 .logo, .footer-logo { display: inline-flex; align-items: center; gap: 8px; }
 .brand-mark { border-radius: 8px; display: block; }
 #install-bar { position: fixed; z-index: 60; bottom: 12px; left: 12px; right: 12px; max-width: 460px; margin: 0 auto; display: flex; align-items: center; gap: 10px; background: #fff; color: #222; border: 1px solid #e3d9ff; border-radius: 14px; padding: 10px 12px; box-shadow: 0 8px 28px #0004; }
@@ -224,7 +208,6 @@ a.crow:hover b { color: var(--brand); }
 #install-bar #ib-go { padding: 8px 16px; }
 #install-bar #ib-x { background: transparent; color: #999; padding: 6px 8px; }
 
-/* لوحة التحكم جوه التطبيق (لصاحب المتجر بس) */
 #admin-overlay { position: fixed; inset: 0; z-index: 70; background: #faf7f2; }
 #admin-overlay.hidden { display: none; }
 #admin-frame { width: 100%; height: 100%; border: 0; display: block; }
